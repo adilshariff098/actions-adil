@@ -84,7 +84,7 @@ jobs:
           curl -f http://localhost:8080/actuator/health
           docker stop backend-check
 
-    deploy:
+  deploy:
     needs: build-and-test
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
