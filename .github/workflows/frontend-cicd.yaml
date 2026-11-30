@@ -46,7 +46,7 @@ jobs:
         working-directory: .
         run: |
           docker build -t todo-frontend:ci ./frontend
-          docker run -d --rm --name frontend-check -p 8081:80 todo-frontend:ci
+          docker run -d --rm --name frontend-check --add-host backend:127.0.0.1 -p 8081:80 todo-frontend:ci
           sleep 3
           curl -f http://localhost:8081
           docker stop frontend-check
@@ -55,9 +55,6 @@ jobs:
     needs: build-and-test
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_FRONTEND_PROJECT_ID }}
