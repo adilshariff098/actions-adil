@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import './App.css'
 
-type Todo = {
+tye Todo = {
   id: string
   title: string
   description: string
